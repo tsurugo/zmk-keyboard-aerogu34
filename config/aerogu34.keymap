@@ -35,6 +35,9 @@
 &mt {
     tapping-term-ms = <300>;
     flavor = "balanced";
+    // tsurugo: tap then hold within 200 ms repeats the tap key
+    // (e.g. BkSp on an MT key keeps deleting instead of becoming Shift)
+    quick-tap-ms = <200>;
 };
 
 &lt { quick-tap-ms = <300>; };
