@@ -42,6 +42,21 @@
 
 &lt { quick-tap-ms = <300>; };
 
+/ {
+    behaviors {
+        // tsurugo: BkSp / right Shift. Same as &mt, but the double-tap
+        // window for repeat-delete is 400 ms (tsurugo found 200 ms too short)
+        bs_sft: bs_sft {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <300>;
+            quick-tap-ms = <400>;
+            flavor = "balanced";
+            bindings = <&kp>, <&kp>;
+        };
+    };
+};
+
 // tsurugo: layout below is the one tsurugo had set up in DYA Studio
 // (read back from DYA Studio on 2026-12-08, before a settings reset).
 // Layers: 0 Default / 1 Function / 2 Number / 3 Scroll / 4 Mouse
