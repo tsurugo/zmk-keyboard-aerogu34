@@ -30,10 +30,13 @@
  * Defaults reproduce the old behavior: layer 4 (Mouse), instant on, off
  * after 1 s of trackball inactivity. Studio edits persist via settings. */
 &mouse_runtime_input_processor {
-    temp-layer-enabled;
+    /* tsurugo: AML off by default (temp-layer-enabled removed; typing
+     * vibration nudged the ball into the mouse layer), sensitivity 1.5x */
     temp-layer = <4>;
     temp-layer-activation-delay-ms = <0>;
     temp-layer-deactivation-delay-ms = <1000>;
+    scale-multiplier = <3>;
+    scale-divisor = <2>;
 };
 
 &scroll_runtime_input_processor {
@@ -43,7 +46,10 @@
     xy-to-scroll-enabled;
     active-layers = <8>;  /* BIT(3) = layer 3 (Scroll) */
     axis-snap-mode = <AXIS_SNAP_MODE_Y>;
-    axis-snap-threshold = <200>;
+    /* tsurugo: 200 -> 100 so horizontal scroll is not swallowed as much */
+    axis-snap-threshold = <100>;
+    /* tsurugo: scroll up/down inverted to match SeaSide39 */
+    y-invert;
 };
 
 / {

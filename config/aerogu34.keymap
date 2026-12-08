@@ -42,10 +42,15 @@
 
 &lt { quick-tap-ms = <300>; };
 
+// tsurugo: layout below is the one tsurugo had set up in DYA Studio
+// (read back from DYA Studio on 2026-12-08, before a settings reset).
+// Layers: 0 Default / 1 Function / 2 Number / 3 Scroll / 4 Mouse
+
 / {
     combos {
         compatible = "zmk,combos";
 
+        // ---- combos from the original firmware ----
         tab {
             bindings = <&kp TAB>;
             key-positions = <11 12>;
@@ -88,6 +93,36 @@
             bindings = <&kp RIGHT_ALT>;
             key-positions = <29 27>;
         };
+
+        // ---- tsurugo's combos (were runtime combos in DYA Studio) ----
+        t_q {
+            bindings = <&kp Q>;
+            key-positions = <0 1>;            // Tab + W
+            layers = <0>;
+        };
+
+        t_ctrl_tab {
+            bindings = <&kp LC(TAB)>;
+            key-positions = <0 1 2>;          // Tab + W + E
+        };
+
+        t_ctrl_shift_tab {
+            bindings = <&kp LC(LS(TAB))>;
+            key-positions = <30 32>;          // Eisu + BkSp
+        };
+
+        t_kana {
+            bindings = <&kp LANG1>;
+            key-positions = <30 33>;          // Eisu + Enter
+            layers = <0>;
+        };
+
+        t_mute {
+            bindings = <&kp C_MUTE>;
+            key-positions = <13 16>;          // F + J
+            layers = <0>;
+            timeout-ms = <100>;
+        };
     };
 
     keymap {
@@ -96,49 +131,49 @@
         default_layer {
             display-name = "Default";
             bindings = <
-&kp Q             &kp W  &kp E    &kp R  &kp T                                      &kp Y        &kp U  &kp I      &kp O    &kp P
-&mt LCTRL A             &kp S  &lt 3 D  &kp F  &kp G                                      &kp H        &kp J  &lt 3 K    &kp L    &mt RCTRL MINUS
-&mt LEFT_SHIFT Z  &mt LEFT_WIN X  &mt LEFT_ALT C    &kp V  &kp B                                      &kp N        &kp M  &mt RIGHT_ALT COMMA  &mt RIGHT_WIN DOT  &mt RIGHT_SHIFT SLASH
-                                          &lt 1 SPACE  &lt 3 GRAVE    &kp BACKSPACE  &lt 2 ENTER
+&kp TAB           &kp W            &kp E            &kp R  &kp T                  &kp Y  &kp U  &kp I          &kp O    &kp P
+&mt LCTRL A       &kp S            &kp D            &lt 3 F  &kp G                &kp H  &kp J  &lt 1 K        &kp L    &mt LCTRL EQUAL
+&mt LSHIFT Z      &mt LGUI X       &mt LALT C       &kp V  &kp B                  &kp N  &kp M  &lt 3 COMMA    &kp DOT  &mt RSHIFT SLASH
+                                   &lt 2 LC(SPACE)  &lt 1 SPACE                   &kp BSPC  &lt 3 ENTER
             >;
         };
 
         function_layer {
             display-name = "Function";
             bindings = <
-&kp F1         &kp F2           &kp F3      &kp F4         &kp F5                               &kp F6             &kp F7    &kp F8    &kp F9     &kp F10
-&kp JP_COLON   &kp EXCLAMATION  &kp SLASH   &kp JP_LPAREN  &kp JP_LBRACKET                      &kp JP_UNDERSCORE  &mkp MB1  &kp UP    &mkp MB2   &kp F11
-&kp SEMICOLON  &kp QUESTION     &kp JP_YEN  &kp JP_RPAREN  &kp JP_RBRACKET                      &kp JP_AT          &kp LEFT  &kp DOWN  &kp RIGHT  &kp F12
-                                                            &trans           &trans    &trans     &trans
+&kp SQT           &kp F2           &kp SEMI         &kp LS(SEMI)  &kp LS(N5)      &kp LS(SQT)   &kp F7       &kp F8     &kp ESC      &kp C_MUTE
+&mt LCTRL LS(N4)  &kp LS(N7)       &kp LS(N2)       &kp LS(N9)    &kp LS(N0)      &mkp MB3      &mkp MB1     &kp UP     &mkp MB2     &kp LS(LBKT)
+&kp LSHIFT        &kp LS(N1)       &kp LS(SLASH)    &kp LS(GRAVE) &kp MINUS       &kp LS(MINUS) &kp LEFT     &kp DOWN   &kp RIGHT    &kp LS(RBKT)
+                                   &kp LSHIFT       &trans                        &mt LSHIFT DEL  &kp ENTER
             >;
         };
 
         number_layer {
             display-name = "Number";
             bindings = <
-&kp TAB               &kp N7        &kp N8        &kp N9        &kp MINUS                          &kp RIGHT_BRACKET  &trans    &mkp MB3  &trans     &kp ESC
-&kp DOT       &kp NUMBER_4  &kp N5        &kp NUMBER_6  &kp JP_PLUS                        &kp RPAR           &mkp MB1  &kp UP    &mkp MB2   &kp COLON
-&kp NUMBER_0  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp EQUAL                          &kp RIGHT_BRACE    &kp LEFT  &kp DOWN  &kp RIGHT  &kp SLASH
-                                                                 &kp ESC    &kp DEL    &kp LANG1  &trans
+&kp BSPC          &none            &none            &none         &none           &kp N7        &kp N8       &kp N9     &kp LS(KP_MULTIPLY)  &kp KP_DIVIDE
+&kp ESC           &none            &kp LS(COMMA)    &kp LS(DOT)   &none           &kp N4        &kp N5       &kp N6     &kp LS(KP_MINUS)     &kp DOT
+&kp N2            &none            &none            &none         &none           &kp N1        &kp N2       &kp N3     &kp LS(KP_PLUS)      &kp COMMA
+                                   &trans           &kp KP_ENTER                  &kp BSPC      &kp N0
             >;
         };
 
         scroll_layer {
             display-name = "Scroll";
             bindings = <
-&bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                    &kp LC(LG(LEFT))  &kp LG(TAB)  &mkp MB3  &trans     &kp LG(LC(RIGHT))
-&studio_unlock        &trans        &trans        &trans        &trans                          &mkp MB4          &mkp MB1     &kp UP    &mkp MB2   &mkp MB5
-&trans        &trans        &trans        &trans        &trans                          &trans            &kp LEFT     &kp DOWN  &kp RIGHT  &trans
-                                                        &trans        &trans    &trans  &trans
+&kp TAB           &bt BT_CLR       &bt BT_SEL 3     &bt BT_SEL 2  &bt BT_SEL 1    &kp LG(LEFT)  &kp LG(RIGHT) &trans    &kp LG(DOWN)  &kp LG(UP)
+&kp ESC           &kp LS(LG(S))    &kp LCTRL        &kp LSHIFT    &trans          &kp LC(LS(TAB)) &kp F13    &kp UP     &trans        &kp LC(TAB)
+&kp LSHIFT        &trans           &bt BT_CLR       &bt BT_SEL 1  &bt BT_SEL 0    &trans        &kp LEFT     &kp DOWN   &kp RIGHT     &studio_unlock
+                                   &kp LSHIFT       &kp LCTRL                     &kp BSPC      &trans
             >;
         };
 
         mouse_layer {
             display-name = "Mouse";
             bindings = <
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans    &mkp MB3  &trans    &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &mkp MB1  &trans    &mkp MB2  &trans
-&trans  &trans  &trans  &trans  &trans                    &trans  &trans    &trans    &trans    &trans
+&trans  &trans  &trans  &trans  &trans                    &trans    &trans    &trans    &trans  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans    &mkp MB1  &mkp MB3  &mkp MB2  &trans
+&trans  &trans  &trans  &trans  &trans                    &trans    &trans    &trans    &trans  &trans
                                 &trans  &trans    &trans  &trans
             >;
         };
